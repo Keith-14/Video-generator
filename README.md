@@ -2,7 +2,8 @@
 
 A robust, full-stack web application that transforms text prompts into cinematic video descriptions and generates videos using a scalable background processing architecture.
 
-[SCREENSHOT - APP OVERVIEW]
+<img width="1898" height="866" alt="image" src="https://github.com/user-attachments/assets/2c376f3f-24df-44d1-8068-00db083fd453" />
+
 
 ## ✨ Features
 - 🎬 **Text-to-Video Generation**: User submits a simple text prompt describing a video idea.
@@ -16,7 +17,7 @@ A robust, full-stack web application that transforms text prompts into cinematic
 - ⚡ **Background Processing Queue**: Asynchronous video generation queue thoughtfully engineered with BullMQ and Redis.
 - 🐳 **Docker Integration**: Complete Docker setup containing the full stack perfectly ready to deploy.
 
-[SCREENSHOT - VIDEO GENERATION FLOW]
+<img width="897" height="869" alt="image" src="https://github.com/user-attachments/assets/57ba47e3-e253-49c2-aca1-20be813f2b78" />
 
 ## 🛠️ Tech Stack
 | Category | Technology |
@@ -38,7 +39,8 @@ Here is a step-by-step breakdown of the system architecture:
 6. **Task Completion**: Upon successful upload, the DB record is updated to `completed` alongside the final S3 URL.
 7. **Frontend Sync**: Concurrently, the Next.js frontend continuously polls the `GET /api/videos/:id/status` API every 3s to gracefully progress the UI loading state until the final video is presented.
 
-[SCREENSHOT - DATABASE]
+<img width="1582" height="723" alt="image" src="https://github.com/user-attachments/assets/4e9673a9-7db8-4901-9914-2e7f1b48bce0" />
+
 
 ## 🚀 Getting Started
 
@@ -144,8 +146,6 @@ Returns a lightweight progress and status snapshot used heavily by frontend poll
 }
 ```
 
-[SCREENSHOT - API RESPONSE]
-
 ## 🐳 Docker Setup
 To containerize the infrastructure (both Next.js & Redis) cleanly, utilize Docker.
 1. Populate your `.env` appropriately.
@@ -159,10 +159,6 @@ To containerize the infrastructure (both Next.js & Redis) cleanly, utilize Docke
 - **BullMQ + Redis Task Queue**: Decoupled blocking generation limits from API request/response paths. This guarantees the frontend is inherently snappy and server timeouts are avoided entirely, all while tracking heavy AI and File I/O payloads behind the scenes.
 - **Robust Outbound Retries**: The S3 uploading suite and Gemini API invocation are rigorously wrapped under a smart exponential backoff framework. This efficiently combats external 503 network hiccups or rate limits by spacing out retries reliably.
 
-## 🚧 Known Limitations / Future Improvements
+## 🚧 Future Improvements
 - **True AI Video Generation Hook**: The actual video generation is mocked to avoid prohibitively expensive external limits. This leaves an easy plug-and-play surface for real APIs (like Runway or Sora) in the future.
-- **Replacing Polling with WebSockets**: To minimize backend request overhead, polling every 3 seconds could elegantly be swapped with instantaneous Server-Sent Events (SSE) or WebSockets.
 - **User Authentication Layers**: The platform will vastly benefit from auth-gating utilizing standards like NextAuth.js or Clerk to save user-specific galleries.
-
-## 📄 License
-This project is securely provided under the MIT License - open for use, contribution, and modifications.
