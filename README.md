@@ -14,8 +14,6 @@ A robust, full-stack web application that transforms text prompts into cinematic
 - 🔄 **Real-time Status Polling**: Auto-polls every 3 seconds to keep the frontend updated with processing statuses.
 - ⏳ **Step-by-step Loading**: Dynamic loading states and progress bars reflecting real-time generation steps.
 - 🛡️ **Predictable Retries**: Resilient architecture utilizing exponential backoff for unpredictable operations like S3 uploads and Gemini AI calls.
-- ⚡ **Background Processing Queue**: Asynchronous video generation queue thoughtfully engineered with BullMQ and Redis.
-- 🐳 **Docker Integration**: Complete Docker setup containing the full stack perfectly ready to deploy.
 
 <img width="897" height="869" alt="image" src="https://github.com/user-attachments/assets/57ba47e3-e253-49c2-aca1-20be813f2b78" />
 
@@ -27,7 +25,6 @@ A robust, full-stack web application that transforms text prompts into cinematic
 | **AI** | Google Gemini API (Prompt Enhancement) |
 | **Storage** | AWS S3 |
 | **Database** | PostgreSQL (Neon) |
-| **Queue** | BullMQ + Redis (Bonus) |
 
 ## 📐 Architecture / Flow Diagram
 Here is a step-by-step breakdown of the system architecture:
@@ -50,7 +47,7 @@ Here is a step-by-step breakdown of the system architecture:
 - Valid PostgreSQL Database instance (e.g., Neon)
 - AWS Account (for S3 bucket and IAM keys)
 - Google Cloud API Key (for Gemini)
-- Local Redis Server (if running without Docker)
+
 
 ### Installation
 1. Clone the repository and navigate into the project directory:
